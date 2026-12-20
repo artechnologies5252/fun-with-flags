@@ -228,14 +228,22 @@ function leaveArena() {
     catch { setError(`Share this room code: ${state.code}`); }
   }
 
-  if (!state) return <main className="app"><header><div className="logo">🌍 <b>FUN WITH FLAGS</b></div><span className="online">MULTIPLAYER • ONLINE</span></header><section className="welcome"><div className="kicker">A WORLD OF FLAGS. ONE BIG CHALLENGE.</div><h1>See the flag.<br/><i>Name the country.</i></h1><p className="intro">A fast, friendly geography challenge for friends, families, classrooms and curious minds everywhere.</p><div className="setup">
+  if (!state) return <main className="app"><header><div className="logo">🌍<b>FUN WITH FLAGS</b>
+  <small style={{display:'block', marginLeft:'38px', fontSize:'11px', letterSpacing:'3px', fontWeight:'800', color:'#16834a'}}>
+    SPOTLITE GAMES
+  </small>
+</div><span className="online">MULTIPLAYER • ONLINE</span></header><section className="welcome"><div className="kicker">A WORLD OF FLAGS. ONE BIG CHALLENGE.</div><h1>See the flag.<br/><i>Name the country.</i></h1><p className="intro">A fast, friendly geography challenge for friends, families, classrooms and curious minds everywhere.</p><div className="setup">
     <label>YOUR PLAYER NAME</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name" maxLength={20}/>
     <div className="choice-title">CHOOSE YOUR GAME MODE</div><div className="choices"><button className={mode==='individual'?'choice selected':'choice'} onClick={()=>setMode('individual')}><b>👤 Individual</b><small>Everyone plays for themselves</small></button><button className={mode==='group'?'choice selected':'choice'} onClick={()=>setMode('group')}><b>👥 Group game</b><small>Teams of up to 5 players</small></button></div>
     <div className="choice-title">CHOOSE YOUR FLAG CARD</div><div className="choices"><button className={cardType==='single'?'choice selected':'choice'} onClick={()=>setCardType('single')}><b>🏳️ Single flag</b><small>Flag only — no hint</small></button><button className={cardType==='double'?'choice selected':'choice'} onClick={()=>setCardType('double')}><b>🃏 Double flag</b><small>Flag plus a helpful clue</small></button></div>
     <div className="choice-title">CHOOSE COUNTRY CATEGORY</div><div className="choices">{CATEGORIES.map(c=><button key={c} className={category===c?'choice selected':'choice'} onClick={()=>setCategory(c)}><b>{c==='World Mix'?'🌐 ': '🗺️ '}{c}</b><small>{c==='World Mix'?'Countries from every continent':'Flags from this continent'}</small></button>)}</div>
     <button className="main-button" disabled={!ready||!name.trim()||busy} onClick={create}>CREATE A GAME ROOM <span>↗</span></button>
     <div className="or">OR JOIN AN EXISTING ROOM</div><div className="join"><input value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="6-CHARACTER ROOM CODE" maxLength={6}/><button disabled={!ready||!name.trim()||code.length!==6||busy} onClick={join}>JOIN</button></div>{!ready&&<div className="note">Connecting securely to the game…</div>}{error&&<div className="error">{error}</div>}
-  </div><div className="facts"><span>⏱ 20 SECONDS</span><span>🟩 EARN GREEN CARDS</span><span>👥 2–20 PLAYERS</span><span>🔟 10 TURNS</span></div></section><footer>FUN WITH FLAGS <span>•</span> LEARN THE WORLD, ONE FLAG AT A TIME</footer></main>;
+  </div><div className="facts"><span>⏱ 20 SECONDS</span><span>🟩 EARN GREEN CARDS</span><span>👥 2–20 PLAYERS</span><span>🔟 10 TURNS</span></div></section><footer>
+  FUN WITH FLAGS <span>•</span> LEARN THE WORLD, ONE FLAG AT A TIME
+  <br />
+  © 2026 SPOTLITE GAMES
+</footer></main>;
 
   const host = state.isHost || state.players.some(p => p.isHost && p.isYou);
   const teamLabel = state.mode === 'group' ? `TEAM ${state.activeTeam || ''}` : state.activeName;
@@ -381,7 +389,15 @@ function leaveArena() {
   color: #64748b;
 }
 
-`}</style><header><div className="logo">🌍 <b>FUN WITH FLAGS</b></div><span className="room">ROOM CODE <b>{state.code}</b></span></header>
+`}</style><header>
+  <div className="logo">
+    🌍 <b>FUN WITH FLAGS</b>
+    <small style={{display:'block', marginLeft:'38px', fontSize:'11px', letterSpacing:'3px', fontWeight:'800', color:'#16834a'}}>
+      SPOTLITE GAMES
+    </small>
+  </div>
+  <span className="room">ROOM CODE <b>{state.code}</b></span>
+</header>
     <div className="game-head"><div><div className="kicker">ROUND {state.currentRound} OF {state.totalRounds}</div><h2>Flag <i>challenge</i></h2><div className="lobby-meta">{state.mode.toUpperCase()} MODE · {state.cardType.toUpperCase()} CARDS · {state.category.toUpperCase()}</div></div><button className="invite" onClick={copyCode}>COPY ROOM CODE ↗</button></div>
     {state.phase==='waiting'?<section className="lobby"><h3>Waiting for everyone to join</h3><p>Share this room code with your friends.</p><div className="big-code">{state.code}</div><div className="lobby-meta">{state.mode.toUpperCase()} MODE · {state.cardType.toUpperCase()} FLAG CARDS · {state.category.toUpperCase()}</div><div className="roster">{state.players.map(p=><div className="roster-item" key={p.id}><span className="avatar">{p.name.slice(0,1).toUpperCase()}</span><b>{p.name}</b><small>{state.mode==='group'?`TEAM ${p.team || '—'}`:p.isHost?'HOST':'PLAYER'}</small></div>)}</div>{state.mode==='group'&&<p className="note">Teams are assigned automatically. Maximum 5 players per team; at least 2 teams are needed to start.</p>}{host&&<button className="main-button" disabled={state.players.length<2||(state.mode==='group'&&state.teams.length<2)||busy} onClick={start}>START GAME <span>→</span></button>}</section>:<div className="play-layout">
 <section className="challenge">
@@ -584,6 +600,11 @@ function leaveArena() {
   </div>
 )}
 
-{error&&<div className="error">{error}</div>}<footer><span>FUN WITH FLAGS • ROOM {state.code} • CLOSE THIS TAB TO EXIT</span></footer></main>;
-}
+{error&&<div className="error">{error}</div>}
+<footer>
+  <span>FUN WITH FLAGS • ROOM {state.code} • CLOSE THIS TAB TO EXIT</span>
+  <br />
+  © 2026 SPOTLITE GAMES
+</footer>
+</main>;}
 export default App;
